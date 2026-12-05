@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Space_Mono, Chewy, Kalam } from "next/font/google";
 import "./globals.css";
+import { ViewTransitions } from "next-view-transitions";
+import { MarkerObserver } from "@/components/MarkerObserver";
 import { site, siteUrl } from "@/data/site";
 
 // Handwriting faces for display and short accents only. Chewy is a thick,
@@ -77,6 +79,11 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before first paint. `js-motion` turns on the CSS-driven animations only
+// for visitors who have not asked for reduced motion; `js-write` plays the
+// pen-written name once per browser session, on the home page only.
+const motionScript = `try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){var c=document.documentElement.classList;c.add("js-motion");try{if(location.pathname==="/"&&!sessionStorage.getItem("pen-name")){c.add("js-write");sessionStorage.setItem("pen-name","1")}}catch(e){}}}catch(e){}`;
+
 export const viewport: Viewport = {
   themeColor: "#F8F3E9",
 };
@@ -87,11 +94,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${display.variable} ${hand.variable} ${sans.variable} ${mono.variable}`}
-    >
-      <body>{children}</body>
-    </html>
+    <ViewTransitions>
+      <html
+        lang="en"
+        className={`${display.variable} ${hand.variable} ${sans.variable} ${mono.variable}`}
+        // The motion script below adds classes to <html> before React loads.
+        suppressHydrationWarning
+      >
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+        </head>
+        <body>
+          {children}
+          <MarkerObserver />
+        </body>
+      </html>
+    </ViewTransitions>
   );
 }

@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import type { Project } from "@/data/projects";
 import { ProjectThumb } from "./ProjectThumb";
+import { ThumbPlayer } from "./ThumbPlayer";
 import { ArrowUpRight, GitHubIcon } from "./Icons";
 import { HandArrow, Tape } from "./Sketch";
 
@@ -17,7 +18,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
   const isFlagshipMetric = project.slug === "uae-compliance-copilot";
 
   const Title = caseStudy ? (
-    <Link href={primaryHref} className="transition-colors hover:text-red">
+    <Link href={primaryHref} className="transition-colors hover:text-red" style={{ viewTransitionName: `title-${project.slug}` }}>
       {project.name}
     </Link>
   ) : (
@@ -27,15 +28,19 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
   );
 
   return (
-    <article className={`sk-card sk-press ${rots[index % rots.length]} ${rads[index % rads.length]} relative flex h-full flex-col overflow-hidden`}>
+    <article data-thumb-card className={`sk-card sk-press ${rots[index % rots.length]} ${rads[index % rads.length]} relative flex h-full flex-col overflow-hidden`}>
       {project.slug === "aibill" ? <Tape className="right-6 -top-3 z-10" rotate={5} /> : null}
       {caseStudy ? (
-        <Link href={primaryHref} aria-label={`${project.name}, read case study`}>
-          <ProjectThumb slug={project.slug} />
+        <Link href={primaryHref} aria-label={`${project.name}, read case study`} className="block" style={{ viewTransitionName: `thumb-${project.slug}` }}>
+          <ThumbPlayer>
+            <ProjectThumb slug={project.slug} />
+          </ThumbPlayer>
         </Link>
       ) : (
-        <a href={primaryHref} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}, view project`}>
-          <ProjectThumb slug={project.slug} />
+        <a href={primaryHref} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}, view project`} className="block">
+          <ThumbPlayer>
+            <ProjectThumb slug={project.slug} />
+          </ThumbPlayer>
         </a>
       )}
 
