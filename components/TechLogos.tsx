@@ -11,7 +11,7 @@ import {
   SiDocker,
   SiLangchain,
   SiAnthropic,
-  SiNetlify,
+  SiVercel,
 } from "react-icons/si";
 
 // Language and platform logos, rendered monochrome (pencil black) so they sit
@@ -28,7 +28,7 @@ const logos: { Icon: IconType; label: string }[] = [
   { Icon: SiDocker, label: "Docker" },
   { Icon: SiLangchain, label: "LangChain" },
   { Icon: SiAnthropic, label: "Claude" },
-  { Icon: SiNetlify, label: "Netlify" },
+  { Icon: SiVercel, label: "Vercel" },
 ];
 
 const rots = ["rot-a", "rot-b", "rot-c", "rot-d", "rot-e", "rot-f"];

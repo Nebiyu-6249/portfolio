@@ -17,7 +17,7 @@ export function Experience() {
                 Where I&apos;ve <span className="mark-red">shipped</span>.
               </>
             }
-            description="Most recent first. Product work, research, and client delivery across the UAE, the US, and Ethiopia."
+            description="Most recent first. Product work, research, and client delivery in the UAE and the US."
           />
         </Reveal>
 
@@ -39,7 +39,7 @@ export function Experience() {
                   <p className="mt-1.5 font-mono text-xs text-muted">
                     {job.period}
                     {job.location ? ` · ${job.location}` : ""}
-                    {job.current ? " · now" : ""}
+                    
                   </p>
                 </div>
 

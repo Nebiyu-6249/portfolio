@@ -5,7 +5,7 @@ import { Tape } from "./Sketch";
 
 const facts = [
   { k: "Based in", v: "Ras Al Khaimah, UAE", rot: "rot-a", rad: "rad-1" },
-  { k: "Work spans", v: "UAE, US, Ethiopia", rot: "rot-d", rad: "rad-2" },
+  { k: "Clients in", v: "UAE, US", rot: "rot-d", rad: "rad-2" },
   { k: "Ships in", v: "Python, TypeScript", rot: "rot-c", rad: "rad-4" },
   { k: "Models", v: "OpenAI, Claude", rot: "rot-b", rad: "rad-3" },
 ];
@@ -38,7 +38,7 @@ export function About() {
                 I built{" "}
                 <span className="mark-red font-semibold text-ink">AiBill</span>, a live
                 multi-tenant WhatsApp invoicing product serving UAE businesses, and I have
-                shipped client and production work across the UAE, the US, and Ethiopia. When I
+                shipped client and production work in the UAE and the US. When I
                 say a system works, I mean I can show you the retrieval recall, the false-positive
                 rate, and the citation faithfulness, scored against a test set I wrote by hand.
               </p>

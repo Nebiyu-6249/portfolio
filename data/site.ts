@@ -24,4 +24,4 @@ export const site = {
 } as const;
 
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://nebiyu-elias.netlify.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://nebiyuelias.tech";

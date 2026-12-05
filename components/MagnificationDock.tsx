@@ -173,7 +173,7 @@ export function MagnificationDock({
           isHovered.set(0);
           mouseX.set(Infinity);
         }}
-        className={`${className} flex items-end w-fit gap-3 border-2 border-ink bg-paper pb-2 px-4 shadow-sketch`}
+        className={`${className} flex items-end w-fit gap-2 border-2 border-ink bg-paper pb-2 px-3 shadow-sketch sm:gap-3 sm:px-4`}
         style={{ height: panelHeight, borderRadius: "28px 14px 28px 14px / 14px 28px 14px 28px" }}
         role="toolbar"
         aria-label="Section navigation"

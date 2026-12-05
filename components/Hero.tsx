@@ -20,7 +20,7 @@ export function Hero() {
     show: { transition: { staggerChildren: reduce ? 0 : 0.08, delayChildren: 0.04 } },
   };
   const item: Variants = {
-    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 18 },
+    hidden: { opacity: 0, y: reduce ? 0 : 18 },
     show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
   };
 
@@ -81,8 +81,8 @@ export function Hero() {
         {/* Signature: real, measured numbers as first-class content. */}
         <motion.div
           variants={item}
-          initial={reduce ? undefined : "hidden"}
-          animate={reduce ? undefined : "show"}
+          initial="hidden"
+          animate="show"
           transition={{ delay: reduce ? 0 : 0.45, duration: 0.7, ease }}
           className="relative mt-16 md:mt-20"
         >

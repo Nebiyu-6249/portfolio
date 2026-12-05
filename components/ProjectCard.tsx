@@ -88,7 +88,17 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
             </a>
           )}
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
+            {caseStudy
+              ? project.links
+                  .filter((l) => l.kind === "live")
+                  .map((l) => (
+                    <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-hand text-sm font-bold text-red underline decoration-2 underline-offset-2 transition-colors hover:text-ink">
+                      live
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ))
+              : null}
             {project.links
               .filter((l) => l.kind === "github")
               .map((l) => (

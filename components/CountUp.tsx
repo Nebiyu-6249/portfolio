@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 
 // Counts a numeric value up to its target when it scrolls into view.
@@ -18,10 +18,19 @@ export function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
   const reduce = useReducedMotion();
-  const [text, setText] = useState<string>(() => initialText(value, reduce));
+  // Server render and first paint show the real number, so crawlers, link
+  // previews and no-JS readers never see a placeholder zero. On the client the
+  // counter resets to zero before it scrolls into view, then counts up.
+  const [text, setText] = useState<string>(value);
 
   const digitGroups = value.match(/\d+(?:\.\d+)?/g);
   const animatable = digitGroups != null && digitGroups.length === 1;
+
+  useIsoLayoutEffect(() => {
+    if (!inView) setText(initialText(value, reduce));
+    // Only on mount: after that the count-up effect owns the text.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!animatable || reduce) {
@@ -59,6 +68,8 @@ export function CountUp({
     </span>
   );
 }
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function initialText(value: string, reduce: boolean | null): string {
   const digitGroups = value.match(/\d+(?:\.\d+)?/g);
