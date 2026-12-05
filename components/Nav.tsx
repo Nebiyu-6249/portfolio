@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 
 // The magnification dock at the bottom is the primary navigation, so the top
 // bar is just a small brand mark.

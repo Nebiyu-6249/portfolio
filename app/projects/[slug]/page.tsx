@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Contact";
 import { Reveal } from "@/components/motion";
 import { MetricsPanel } from "@/components/MetricsPanel";
 import { ProjectThumb } from "@/components/ProjectThumb";
+import { ThumbPlayer } from "@/components/ThumbPlayer";
 import { DockNav } from "@/components/DockNav";
 import { Tape } from "@/components/Sketch";
 import { ArrowRight, ArrowUpRight, GitHubIcon } from "@/components/Icons";
@@ -95,7 +96,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               </div>
 
               <h1 className="mt-5 max-w-3xl font-display text-5xl leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
-                {project.name}
+                <span className="inline-block" style={{ viewTransitionName: `title-${project.slug}` }}>{project.name}</span>
               </h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
                 {project.tagline}
@@ -119,8 +120,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </header>
 
           <div className="container-edge pt-12">
-            <div className="mx-auto max-w-4xl sk-card rot-e rad-2 overflow-hidden">
-              <ProjectThumb slug={project.slug} />
+            <div className="mx-auto max-w-4xl sk-card rot-e rad-2 overflow-hidden" style={{ viewTransitionName: `thumb-${project.slug}` }}>
+              <ThumbPlayer>
+                <ProjectThumb slug={project.slug} />
+              </ThumbPlayer>
             </div>
           </div>
 

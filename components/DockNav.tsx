@@ -47,7 +47,7 @@ export function DockNav() {
   }));
 
   return (
-    <div className="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 sm:bottom-5">
+    <div className="fixed bottom-3 left-1/2 z-50 -translate-x-1/2 sm:bottom-5" style={{ viewTransitionName: "dock" }}>
       <MagnificationDock
         items={items}
         baseItemSize={base}

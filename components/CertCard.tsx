@@ -28,6 +28,13 @@ export function CertCard({ cert, index = 0 }: { cert: Certification; index?: num
           className="h-full w-full object-cover grayscale contrast-[1.1] transition-[filter] duration-300 group-hover:grayscale-0 group-focus-visible:grayscale-0"
         />
         <span className="chip rot-b absolute bottom-2.5 left-2.5 bg-yellow">{cert.kind}</span>
+        {/* Rubber stamp that thumps down on hover or keyboard focus. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-3 -rotate-12 scale-[1.9] rounded-[10px_4px_12px_5px/5px_12px_4px_10px] border-[3px] border-double border-red bg-paper/90 px-2.5 py-1 font-display text-base uppercase leading-none tracking-[0.12em] text-red opacity-0 shadow-[2px_2px_0_rgb(var(--ink)/0.25)] transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.3,1.5,0.5,1)] group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+        >
+          Verified
+        </span>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
