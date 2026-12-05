@@ -337,9 +337,10 @@ export const projects: Project[] = [
       "An AI homework coach that talks only to the parent: photograph the worksheet and get what is being taught, how the curriculum method differs from the one you learned, and five questions to ask in order.",
     featured: false,
     hasCaseStudy: false,
-    status: { label: "Nerdy AI Hackathon", tone: "complete" },
+    status: { label: "Live · Nerdy AI Hackathon", tone: "live" },
     tech: ["Next.js 15", "OpenAI vision + TTS", "PostgreSQL + pgvector", "Prisma", "Zod"],
     links: [
+      { label: "Live site", href: "https://parent-pilot-nu.vercel.app", kind: "live" },
       { label: "GitHub", href: "https://github.com/Nebiyu-6249/ParentPilot", kind: "github" },
     ],
     summary:
