@@ -10,7 +10,7 @@ import { DockNav } from "@/components/DockNav";
 import { Tape } from "@/components/Sketch";
 import { ArrowRight, ArrowUpRight, GitHubIcon } from "@/components/Icons";
 import { caseStudySlugs, getProject } from "@/data/projects";
-import { uaeCopilotMetrics, fraudMetrics } from "@/data/metrics";
+import { uaeCopilotMetrics, fraudMetrics, spareRoomMetrics } from "@/data/metrics";
 import { site } from "@/data/site";
 
 export function generateStaticParams() {
@@ -54,6 +54,15 @@ const panelConfig = {
     footnote:
       "The split is time-ordered, not shuffled, so the model is never evaluated on transactions from before its own training window.",
     showBaseline: true,
+  },
+  spareRoom: {
+    eyebrow: "Recorded run · Windows 11 Home",
+    title: "Measured results",
+    tags: ["13 fake secrets", "same probe", "fully offline"],
+    groups: spareRoomMetrics,
+    footnote:
+      "Recorded on a test machine on 4 Nov 2026 with the same harmless probe from both accounts. EVALUATION.md in the repository has the full run, the coverage table, and the targets not covered yet.",
+    showBaseline: false,
   },
 } as const;
 

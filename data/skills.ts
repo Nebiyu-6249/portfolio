@@ -27,7 +27,7 @@ export const skillGroups: SkillGroup[] = [
       "Git",
       "AWS",
       "Nginx",
-      "Netlify",
+      "Vercel",
       "Docker",
     ],
   },

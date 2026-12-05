@@ -14,7 +14,7 @@ export type CaseStudy = {
   // An honest note in his own voice: a limitation, a tradeoff, or a disclosure.
   honest?: { heading: string; body: string[] };
   // Which measured-metrics dataset to render on the case study page.
-  metrics?: "uaeCopilot" | "fraud";
+  metrics?: "uaeCopilot" | "fraud" | "spareRoom";
 };
 
 export type Project = {
@@ -37,71 +37,164 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "yenetta",
-    name: "Yenetta",
+    slug: "aibill",
+    name: "AiBill",
     tagline:
-      "An AI study companion for Ethiopian Grade 9-12 students, grounded in the actual Ministry of Education curriculum and past national exam papers, not generic internet knowledge.",
+      "A UAE business texts a description of what they sold on WhatsApp, and gets back a VAT-compliant, branded PDF invoice.",
     featured: true,
-    hasCaseStudy: true,
-    status: { label: "M0-M7 complete", tone: "complete" },
+    hasCaseStudy: false,
+    status: { label: "Live in production", tone: "live" },
     tech: [
-      "Turborepo / pnpm",
-      "NestJS",
-      "PostgreSQL 16 + pgvector",
-      "Redis + BullMQ",
-      "Next.js",
-      "React Native (Expo)",
-      "SQLite (offline)",
+      "Python",
+      "WhatsApp Business API",
       "OpenAI",
-      "Chapa",
+      "PostgreSQL",
+      "AWS (Ubuntu / Nginx)",
+      "Fernet encryption",
     ],
     links: [
-      { label: "GitHub", href: "https://github.com/Nebiyu-6249/yenetta", kind: "github" },
+      {
+        label: "Live walkthrough",
+        href: "https://nomatech-ai-solutions.ae",
+        kind: "live",
+      },
     ],
     summary:
-      "A chat-first RAG tutor where every answer cites the actual curriculum or past-paper source, and says “not in the curriculum yet” instead of guessing. Built around that core: study tools, timed past-exam practice, adaptive study plans, progress analytics, gamification, and Amharic support. Ships as an offline-first Android app alongside a web app.",
+      "Multi-tenant, bilingual (English and Arabic) WhatsApp Business API assistant built on OpenAI, with tenant data in PostgreSQL (Alembic-migrated) under Fernet encryption, deployed on AWS with automated HTTPS renewal. Live in production and generating revenue right now for NomaTech clients: a 14-day free trial, then AED 99 per month.",
     preview: [
-      { value: "M0-M7", label: "all milestones complete" },
-      { value: "Offline", label: "first Android + web" },
-      { value: "Amharic", label: "language support" },
+      { value: "Live", label: "in production" },
+      { value: "AED 99", label: "per month" },
+      { value: "EN / AR", label: "bilingual" },
+    ],
+  },
+  {
+    slug: "eduforge",
+    name: "EduForge",
+    tagline:
+      "A faculty tool for AURAK: upload a syllabus, settle what it gets wrong, then draft quizzes and exams aligned to the course learning outcomes, with every answer key checked before a teacher can approve it.",
+    featured: true,
+    hasCaseStudy: true,
+    status: { label: "Live prototype", tone: "live" },
+    tech: [
+      "FastAPI",
+      "PostgreSQL + pgvector",
+      "SQLAlchemy + Alembic",
+      "React + Vite",
+      "OpenAI-compatible LLM gateway",
+      "Microsoft sign-in (MSAL)",
+      "Blackboard Learn REST",
+      "Vercel + Render",
+    ],
+    links: [
+      { label: "Live prototype", href: "https://eduforge-aurak.vercel.app", kind: "live" },
+      { label: "GitHub", href: "https://github.com/Nebiyu-6249/eduforge", kind: "github" },
+    ],
+    summary:
+      "Reads AURAK syllabi from DOCX or PDF into a structured course record, flags contradictions for the teacher to settle, then drafts questions tied to a learning outcome and week. Numeric answers are recomputed in code and multiple-choice keys are re-solved blind before anything can be approved. Exports a student paper and a separate answer key.",
+    preview: [
+      { value: "4 / 4", label: "real AURAK syllabi parsed" },
+      { value: "2 files", label: "paper + answer key" },
+      { value: "WCAG AA", label: "axe-checked routes" },
     ],
     caseStudy: {
       intro:
-        "Yenetta is a study companion for Ethiopian high schoolers in Grades 9 through 12. The core is a chat-first RAG tutor: every answer cites the actual curriculum or a past national exam paper, and when nothing in the corpus supports a question it says “not in the curriculum yet” rather than guessing. Everything else is built around that grounded core.",
+        "Every term, faculty rebuild quizzes and exams by hand and check them against the syllabus by eye. EduForge, built as a student team project for AURAK, starts from the syllabus itself: it extracts a structured course record, makes the teacher settle anything that contradicts itself, and only then drafts assessment items tied to a specific learning outcome and week. Nothing reaches students until a teacher approves it.",
+      sections: [
+        {
+          heading: "Syllabus in, a confirmed course record out",
+          body: [
+            "DOCX and PDF readers (python-docx and pdfplumber, with page-split tables stitched back together) feed a mapper for the AURAK syllabus template: header fields, learning outcomes, the assessment weight table and outcome matrix, the weekly plan, and the appendix programs.",
+            "Thirteen validation rules raise \u201cThings to check\u201d. The teacher settles them, every edit is logged, and the result is confirmed as one locked version per course and term. If a core section is still empty after parsing, a model fills only that section, and the filled section raises its own flag that must be settled before locking.",
+            "The acceptance tests run on real AURAK syllabi: CSCI 372, CSAI 351, CENG 411 and CENG 401 all pass.",
+          ],
+        },
+        {
+          heading: "Drafts that are checked, not trusted",
+          body: [
+            "Questions are generated only from the locked version, one versioned prompt per item type. Each draft then goes through checks: schema, a real learning outcome and week, numeric answers recomputed in code with a safe evaluator, multiple-choice questions re-solved by the model without seeing the key, an LLM judge scoring outcome alignment and Bloom level, and a duplicate check against the course's other drafts.",
+            "A failed required check blocks approval until the item is edited. A low judge score only warns. Exports are always two files, a student question paper and a faculty answer key, as DOCX or PDF.",
+          ],
+        },
+        {
+          heading: "Built for teachers who have never seen it",
+          body: [
+            "The users are university teachers, many not technical, opening the tool with no training. Every screen has one main action, plain words replace the jargon (a CLO is a learning outcome, locking is \u201cConfirm syllabus for this term\u201d), and long jobs like writing a quiz keep running in the background.",
+            "Accessibility is checked with axe-core against WCAG 2.1 AA on every route at desktop and phone widths, and the whole flow works from the keyboard alone.",
+          ],
+        },
+        {
+          heading: "Ready for the university's systems",
+          body: [
+            "Grading Assist and a Blackboard Learn integration (OAuth, course linking, pushing approved forms, pulling submissions, passing back confirmed grades only) are built but ship switched off until the university approves them. A mock Blackboard runs the whole loop for testing.",
+          ],
+        },
+      ],
+      honest: {
+        heading: "A prototype on free hosting",
+        body: [
+          "The hosted prototype runs on free tiers, Vercel for the app and Render for the API and database, so the first request after a quiet spell can take about a minute while the server wakes. Grading and the Blackboard connection stay off until the university signs off on data protection and registers the integration.",
+        ],
+      },
+    },
+  },
+  {
+    slug: "spare-room",
+    name: "Spare Room",
+    tagline:
+      "A Windows tool for developers about to run a stranger's take-home test: it shows what that code could reach on your laptop, then sets up a separate account in about 30 seconds so it runs away from your keys and wallets.",
+    featured: true,
+    hasCaseStudy: true,
+    status: { label: "Live demo", tone: "live" },
+    tech: [
+      "Python 3.12 (standard library)",
+      "Windows accounts + ACLs",
+      "pytest",
+      "Next.js static export",
+      "Vercel",
+    ],
+    links: [
+      { label: "Try it in the browser", href: "https://spare-room-demo.vercel.app", kind: "live" },
+      { label: "GitHub", href: "https://github.com/Nebiyu-6249/spare-room", kind: "github" },
+    ],
+    summary:
+      "Fake job interviews hand developers a repo to run, and the code runs as them. Spare Room scans what it could reach (SSH keys, cloud credentials, .env files, wallets, AI tool sign-ins), creates a standard interview account, and proves the difference by running the same harmless probe from both. Fully offline, no AI, no telemetry.",
+    preview: [
+      { value: "13 / 13", label: "fake secrets reachable before" },
+      { value: "0 / 13", label: "reachable from the spare room" },
+      { value: "29.6 s", label: "to set up the account" },
+    ],
+    caseStudy: {
+      metrics: "spareRoom",
+      intro:
+        "Fake recruiters and \u201cfix this repo\u201d gigs ask developers to run code from a stranger, and that code runs with everything the developer can reach. Spare Room, built for the SafeSpace Hacks safety hackathon, shows what that code could reach right now, creates a separate standard Windows account in about 30 seconds, and proves the difference by running the same harmless probe from both accounts.",
       sections: [
         {
           heading: "What it does",
           body: [
-            "Structured study tools (summaries, notes, flashcards, and spaced-repetition review), timed past-exam practice with graded explanations, personalized study plans that adapt over time, and progress analytics with weak-area detection.",
-            "Streaks, XP, and opt-in leaderboards for motivation, plus Amharic-language support so a student can ask it to “explain in Amharic.”",
+            "scan lists what code running as you could reach, by category and path: SSH keys, AWS, Google Cloud and Azure credentials, npm and GitHub tokens, .env files on every fixed drive, crypto wallets, browser password stores, AI tool sign-ins, PowerShell history and editor settings. It never prints a secret value.",
+            "setup creates a standard, non-admin account; you type its password in a Windows PowerShell window, so it never passes through the tool. Inside the new account, finish-setup turns on VS Code Workspace Trust, disables automatic tasks, sets npm ignore-scripts and turns off Claude Code hooks, then verify lists anything still reachable from there.",
           ],
         },
         {
-          heading: "Cost-controlled AI",
+          heading: "Measured on a real machine",
           body: [
-            "Every model call is routed to the cheapest capable model, cached, and gated by per-tier quotas. Timed past-exam practice is pure retrieval, so it costs nothing in AI spend. That keeps the free tier viable by default and the premium tier cheap to run.",
+            "On Windows 11 Home, the same probe against the same 13 fake secrets reached all 13 from the normal account and none of them from the interview account. setup created the account in 29.6 seconds.",
+            "verify also found one .env file outside any account folder that every user could read, which is exactly the kind of leak a separate account cannot fix, so the tool says so. 25 of the 36 targets named in public attacker reports have a check, and every location cites the public report or official documentation it comes from.",
           ],
         },
         {
-          heading: "Data-residency-aware architecture",
+          heading: "Safe to try",
           body: [
-            "Personal data and the curriculum embeddings live in separate databases. If personal data needs to move to an in-country host, that happens without re-architecting the system.",
-            "A shared design-token package keeps the brand identical across the web app and the native mobile app.",
-          ],
-        },
-        {
-          heading: "Offline first",
-          body: [
-            "The app ships as an offline-first Android build with local SQLite for study in low-connectivity areas, alongside the web app. Chapa handles payment for the premium tier; the free tier is the default.",
-          ],
-        },
-        {
-          heading: "Status",
-          body: [
-            "All milestones M0 through M7 are complete, including the phase-2 additions: long-term memory, personalized plans, deep analytics, gamification, and Amharic i18n. No public hosted demo is on file yet, so the repository is the reference.",
+            "The demo scans a fake laptop bundled inside the tool, so it needs no admin rights and touches none of your files or the network. The browser playground runs the tool's own rules, generated from the Python source, against sample stranger code. Releases ship with SHA-256 checksums because the exe is not code-signed.",
           ],
         },
       ],
+      honest: {
+        heading: "A separate account is not a virtual machine",
+        body: [
+          "Malware running with administrator rights, files every user can read, and a shared network can still be reached from the spare room. 11 of the 36 documented targets are not covered yet, it is Windows only for now, and settings like ignore-scripts stop code from running by itself but not once you run the project on purpose. The README spells out each of these.",
+        ],
+      },
     },
   },
   {
@@ -238,76 +331,19 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "aibill",
-    name: "AiBill",
+    slug: "parentpilot",
+    name: "ParentPilot",
     tagline:
-      "A UAE business texts a description of what they sold on WhatsApp, and gets back a VAT-compliant, branded PDF invoice.",
-    featured: true,
-    hasCaseStudy: false,
-    status: { label: "Live in production", tone: "live" },
-    tech: [
-      "Python",
-      "WhatsApp Business API",
-      "OpenAI",
-      "PostgreSQL",
-      "AWS (Ubuntu / Nginx)",
-      "Fernet encryption",
-    ],
-    links: [
-      {
-        label: "Live walkthrough",
-        href: "https://nomatech-ai-solutions.ae",
-        kind: "live",
-      },
-    ],
-    summary:
-      "Multi-tenant, bilingual (English and Arabic) WhatsApp Business API assistant built on OpenAI, with tenant data in PostgreSQL (Alembic-migrated) under Fernet encryption, deployed on AWS with automated HTTPS renewal. Live in production and generating revenue right now for NomaTech clients: a 14-day free trial, then AED 99 per month.",
-    preview: [
-      { value: "Live", label: "in production" },
-      { value: "AED 99", label: "per month" },
-      { value: "EN / AR", label: "bilingual" },
-    ],
-  },
-  {
-    slug: "hotel-ms",
-    name: "Hotel Transylvania",
-    tagline:
-      "A complete boutique-hotel booking site and back office, from the guest booking flow to the operations team's tape chart.",
+      "An AI homework coach that talks only to the parent: photograph the worksheet and get what is being taught, how the curriculum method differs from the one you learned, and five questions to ask in order.",
     featured: false,
     hasCaseStudy: false,
-    status: { label: "Live", tone: "live" },
-    tech: [
-      "Next.js 14",
-      "TypeScript",
-      "Tailwind",
-      "Prisma",
-      "PostgreSQL",
-      "NextAuth",
-      "Stripe",
-      "Netlify",
-    ],
+    status: { label: "Nerdy AI Hackathon", tone: "complete" },
+    tech: ["Next.js 15", "OpenAI vision + TTS", "PostgreSQL + pgvector", "Prisma", "Zod"],
     links: [
-      { label: "Live site", href: "https://hotelstransylva.netlify.app", kind: "live" },
-      { label: "GitHub", href: "https://github.com/Nebiyu-6249/Hotel-MS", kind: "github" },
+      { label: "GitHub", href: "https://github.com/Nebiyu-6249/ParentPilot", kind: "github" },
     ],
     summary:
-      "Public site for a restored 1867 castle hotel in Brasov County, Romania: five room types with live availability and Stripe booking. The admin side is a full property-management system with a visual tape chart, room and rate management, guest CRM, a housekeeping board, review moderation, and reporting with charts and CSV export.",
-  },
-  {
-    slug: "fleuraya",
-    name: "Fleuraya",
-    tagline:
-      "A bilingual Dubai flower-shop storefront with same-day delivery, built end to end with its own back office.",
-    featured: false,
-    hasCaseStudy: false,
-    status: { label: "Live", tone: "live" },
-    tech: ["Next.js 14", "TypeScript", "Tailwind", "Zustand", "Netlify"],
-    links: [
-      { label: "Live site", href: "https://fleuraya-flowers.netlify.app", kind: "live" },
-      { label: "GitHub", href: "https://github.com/Nebiyu-6249/FlowerShop", kind: "github" },
-    ],
-    summary:
-      "A full e-commerce storefront: occasion-based catalog, cart, and checkout with multiple UAE payment methods, plus customer accounts with loyalty points. The admin panel covers products, orders with print-ready delivery slips, customers, promo codes, and delivery zones. Bilingual English and Arabic with RTL support and AED pricing throughout.",
+      "The answer sits behind a press-and-hold lock, and Live Mode coaches the parent when they give the answer away or use generic praise. The child never touches the device: the rule is enforced in the prompts, in a schema with no child account, and in a response shape with nowhere to put an answer. 291 deterministic checks run with no network.",
   },
   {
     slug: "nomatech-website",
@@ -323,21 +359,6 @@ export const projects: Project[] = [
     ],
     summary:
       "Config-driven, so a new AI product is added by editing one source-of-truth array with no layout changes. Full SEO package (Open Graph, schema.org structured data, sitemap, favicons). The deployment included a DNS migration onto Netlify DNS and Google Workspace email (MX, SPF, DMARC) for the domain.",
-  },
-  {
-    slug: "rag-chatbot",
-    name: "RAG Chatbot",
-    tagline:
-      "A retrieval-grounded chatbot webhook connecting Dialogflow to an OpenAI retrieval pipeline, built during his AMTEC Links internship.",
-    featured: false,
-    hasCaseStudy: false,
-    status: { label: "Internship build", tone: "internship" },
-    tech: ["Node.js", "OpenAI API", "Dialogflow", "Embedding-based semantic search"],
-    links: [
-      { label: "GitHub", href: "https://github.com/Nebiyu-6249/rag-chatbot", kind: "github" },
-    ],
-    summary:
-      "A custom document chunking and embedding pipeline for semantic search, with a webhook service that retrieves relevant context before generating an answer instead of relying on the model's general knowledge, which cuts hallucination versus a bare LLM chatbot. Modular by design: the data source, the model, and the chat platform each swap independently.",
   },
 ];
 

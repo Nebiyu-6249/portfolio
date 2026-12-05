@@ -12,7 +12,7 @@ export function Certifications() {
             variant="box"
             kicker="Credentials"
             title="Certifications & Courses"
-            description={`${certifications.length} credentials across AI engineering and full-stack development.`}
+            description={`${certifications.length} credentials across AI engineering and full-stack development. Each card opens its public verification page.`}
           />
         </Reveal>
 

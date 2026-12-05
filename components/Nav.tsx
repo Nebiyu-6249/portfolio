@@ -9,7 +9,7 @@ export function Nav() {
     <header className="relative z-30">
       <div className="container-edge flex h-16 items-center">
         <Link href="/" className="inline-flex items-center gap-2.5 sk-card sk-press rot-e rad-blob px-3 py-1.5">
-          <span className="grid h-6 w-6 place-items-center rounded-[10px_4px_10px_4px/4px_10px_4px_10px] border-2 border-ink bg-red font-display text-sm text-paper">
+          <span aria-hidden="true" className="grid h-6 w-6 place-items-center rounded-[10px_4px_10px_4px/4px_10px_4px_10px] border-2 border-ink bg-red font-display text-sm text-paper">
             n
           </span>
           <span className="font-display text-lg leading-none">Nebiyu Elias</span>

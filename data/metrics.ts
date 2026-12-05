@@ -104,3 +104,30 @@ export const fraudBaseline = {
   chance: { label: "Random-chance baseline", value: 0.0013 },
   ratioLabel: "~126x better than chance",
 };
+
+// Spare Room, recorded on Windows 11 Home with the same harmless probe run from
+// both accounts against the same 13 planted fake secrets (EVALUATION.md).
+export const spareRoomMetrics: MetricGroup[] = [
+  {
+    title: "Same probe, both accounts",
+    caption: "How many of the 13 planted fake secrets the probe could read.",
+    metrics: [
+      { label: "from your normal account", value: 13, display: "13 / 13", fill: 1 },
+      { label: "from the spare room", value: 0, display: "0 / 13", fill: 0 },
+    ],
+  },
+  {
+    title: "Setup and coverage",
+    caption: "Time to a working interview account, and how much of the public attacker playbook it checks.",
+    metrics: [
+      { label: "account setup", value: 29.6, display: "29.6 s" },
+      {
+        label: "attacker targets with a check",
+        value: 25,
+        display: "25 / 36",
+        fill: 25 / 36,
+        note: "Every location cites the public report or official doc it comes from; the 11 uncovered targets are listed with reasons.",
+      },
+    ],
+  },
+];

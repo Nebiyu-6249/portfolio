@@ -57,10 +57,10 @@ export function Contact() {
               <div>
                 <p className="font-hand text-base font-bold text-yellow">[ global reach ]</p>
                 <p className="mt-4 font-display text-3xl leading-[1.05]">
-                  Production work delivered across three countries.
+                  Production work for clients in the UAE and the US.
                 </p>
                 <ul className="mt-5 flex flex-wrap gap-2">
-                  {["UAE", "United States", "Ethiopia"].map((r) => (
+                  {["UAE", "United States", "Remote"].map((r) => (
                     <li
                       key={r}
                       className="rounded-[14px_5px_14px_5px/5px_14px_5px_14px] border-2 border-box-muted/50 px-3 py-1 font-mono text-[0.7rem] text-box-muted"
@@ -98,7 +98,7 @@ export function Footer() {
         <p className="font-hand text-base font-bold text-ink">
           {site.name} · {site.role}
         </p>
-        <p className="font-mono text-xs text-muted">Built with Next.js and Tailwind. Deployed on Netlify.</p>
+        <p className="font-mono text-xs text-muted">Built with Next.js and Tailwind. Deployed on Vercel.</p>
       </div>
     </footer>
   );

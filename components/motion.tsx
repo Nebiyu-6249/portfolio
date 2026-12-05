@@ -7,6 +7,12 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 // A single, restrained scroll-reveal used consistently across sections.
 // It is not a per-element hover effect; it is one shared entrance pattern.
+//
+// The markup is the same with or without reduced motion. The server cannot
+// know the visitor's setting, so it always renders the hidden start state;
+// rendering a different element on the client left that inline opacity: 0 in
+// place and kept whole sections invisible. With reduced motion the content
+// still fades in, but nothing moves.
 export function Reveal({
   children,
   delay = 0,
@@ -21,18 +27,13 @@ export function Reveal({
   const reduce = useReducedMotion();
   const MotionTag = motion[as];
 
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: reduce ? 0 : 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-      transition={{ duration: 0.6, ease, delay }}
+      transition={{ duration: reduce ? 0.2 : 0.6, ease, delay: reduce ? 0 : delay }}
     >
       {children}
     </MotionTag>
@@ -51,13 +52,9 @@ export function RevealGroup({
 }) {
   const reduce = useReducedMotion();
 
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
   const container: Variants = {
     hidden: {},
-    show: { transition: { staggerChildren: stagger } },
+    show: { transition: { staggerChildren: reduce ? 0 : stagger } },
   };
 
   return (
@@ -82,13 +79,9 @@ export function RevealItem({
 }) {
   const reduce = useReducedMotion();
 
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
   const item: Variants = {
-    hidden: { opacity: 0, y: 14 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } },
+    hidden: { opacity: 0, y: reduce ? 0 : 14 },
+    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0.2 : 0.55, ease } },
   };
 
   return (

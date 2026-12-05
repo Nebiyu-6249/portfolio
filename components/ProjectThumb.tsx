@@ -12,14 +12,13 @@ const sans = "var(--font-sans)";
 const mono = "var(--font-mono)";
 
 const URLS: Record<string, string> = {
-  yenetta: "yenetta.app",
+  aibill: "wa.me / aibill",
+  eduforge: "eduforge-aurak.vercel.app",
+  "spare-room": "spare-room-demo.vercel.app",
   "uae-compliance-copilot": "uae-compliance-copilot",
   "fraud-detection": "fraud-detection",
-  aibill: "wa.me / aibill",
-  "hotel-ms": "hotelstransylva.netlify.app",
-  fleuraya: "fleuraya-flowers.netlify.app",
+  parentpilot: "parentpilot",
   "nomatech-website": "nomatech-ai-solutions.ae",
-  "rag-chatbot": "rag-chatbot",
 };
 
 export function ProjectThumb({ slug }: { slug: string }) {
@@ -47,31 +46,6 @@ function box(x: number, y: number, w: number, h: number, fill = "none", rx = 8) 
 
 function inner(slug: string) {
   switch (slug) {
-    case "yenetta":
-      return (
-        <>
-          {box(0, 30, 92, 270, PAPER, 0)}
-          <line x1="92" y1="30" x2="92" y2="300" stroke={INK} strokeWidth="2" />
-          <rect x="16" y="46" width="60" height="10" rx="5" fill={YELLOW} stroke={INK} strokeWidth="1.5" />
-          {[72, 90, 108].map((y) => (
-            <line key={y} x1="16" y1={y} x2="72" y2={y} stroke={INK} strokeWidth="2" />
-          ))}
-          <circle cx="46" cy="250" r="17" fill={YELLOW} stroke={INK} strokeWidth="2" />
-          <text x="46" y="255" fontFamily={sans} fontSize="13" fontWeight="700" fill={INK} textAnchor="middle">አማ</text>
-          {box(112, 50, 150, 34, PAPER)}
-          <text x="124" y="65" fontFamily={sans} fontSize="9" fill={INK}>Explain photosynthesis</text>
-          <text x="124" y="77" fontFamily={sans} fontSize="9" fill={INK}>for Grade 10.</text>
-          {box(232, 104, 226, 58, YELLOW)}
-          <text x="246" y="124" fontFamily={sans} fontSize="9" fill={INK}>Light becomes chemical energy</text>
-          <text x="246" y="136" fontFamily={sans} fontSize="9" fill={INK}>in the chloroplasts.</text>
-          <rect x="246" y="144" width="150" height="12" rx="6" fill={PAPER} stroke={INK} strokeWidth="1.5" />
-          <text x="253" y="153" fontFamily={mono} fontSize="7" fill={INK}>cited · Biology G10</text>
-          {box(112, 182, 346, 40, PAPER)}
-          <text x="126" y="200" fontFamily={mono} fontSize="8" fill={INK}>FLASHCARDS · SPACED REVIEW</text>
-          <text x="126" y="214" fontFamily={mono} fontSize="8" fill={RED}>STREAK 12</text>
-        </>
-      );
-
     case "uae-compliance-copilot":
       return (
         <>
@@ -139,45 +113,89 @@ function inner(slug: string) {
         </>
       );
 
-    case "hotel-ms":
+    case "eduforge":
       return (
         <>
-          {box(24, 48, 200, 120, PAPER)}
-          <path d="M24 150 L84 108 L140 150" fill="none" stroke={INK} strokeWidth="2" />
-          <circle cx="182" cy="80" r="13" fill={YELLOW} stroke={INK} strokeWidth="2" />
-          <text x="36" y="190" fontFamily={sans} fontSize="11" fontWeight="700" fill={INK}>Deluxe Castle Room</text>
-          <text x="36" y="205" fontFamily={mono} fontSize="8" fill={INK}>BRASOV, RO · from $180</text>
-          <rect x="36" y="212" width="72" height="22" rx="6" fill={YELLOW} stroke={INK} strokeWidth="2" />
-          <text x="72" y="227" fontFamily={sans} fontSize="9" fontWeight="700" fill={INK} textAnchor="middle">Book</text>
-          <text x="248" y="60" fontFamily={mono} fontSize="7.5" fill={INK}>TAPE CHART</text>
-          {[0, 1, 2, 3].map((r) =>
-            [0, 1, 2, 3, 4, 5, 6].map((c) => {
-              const booked = (r + c) % 3 === 0;
-              return (
-                <rect key={`${r}-${c}`} x={248 + c * 30} y={70 + r * 24} width="26" height="20" rx="3" fill={booked ? RED : PAPER} stroke={INK} strokeWidth="1.5" />
-              );
-            }),
-          )}
-          <text x="248" y="196" fontFamily={mono} fontSize="7.5" fill={INK}>RESERVATIONS · HOUSEKEEPING · CSV</text>
+          {box(20, 46, 168, 200, PAPER)}
+          <text x="34" y="66" fontFamily={mono} fontSize="7.5" fill={INK}>SYLLABUS · CSAI 351</text>
+          {[80, 94, 108, 122].map((y, i) => (
+            <line key={y} x1="34" y1={y} x2={i % 2 ? 150 : 172} y2={y} stroke={INK} strokeWidth="1.5" opacity="0.55" />
+          ))}
+          <rect x="34" y="138" width="140" height="44" rx="6" fill={YELLOW} stroke={INK} strokeWidth="1.5" />
+          <text x="44" y="153" fontFamily={sans} fontSize="8.5" fontWeight="700" fill={INK}>Things to check · 2</text>
+          <text x="44" y="166" fontFamily={sans} fontSize="8" fill={INK}>Weights add up to 95%</text>
+          <text x="44" y="177" fontFamily={sans} fontSize="8" fill={INK}>Week 9 has no topic</text>
+          <rect x="34" y="198" width="140" height="22" rx="6" fill={RED} stroke={INK} strokeWidth="1.5" />
+          <text x="104" y="213" fontFamily={sans} fontSize="8.5" fontWeight="700" fill={PAPER} textAnchor="middle">Confirm for this term</text>
+          {box(206, 46, 254, 170, PAPER)}
+          <text x="220" y="66" fontFamily={sans} fontSize="9.5" fontWeight="700" fill={INK}>Q3. Which test compares two means?</text>
+          {["A. Chi-square", "B. t-test", "C. ANOVA F", "D. Pearson r"].map((t, i) => (
+            <g key={t}>
+              <rect x="220" y={78 + i * 22} width="150" height="17" rx="5" fill={i === 1 ? YELLOW : PAPER} stroke={INK} strokeWidth="1.5" />
+              <text x="230" y={90 + i * 22} fontFamily={sans} fontSize="8.5" fill={INK}>{t}</text>
+            </g>
+          ))}
+          <text x="380" y="90" fontFamily={mono} fontSize="6.5" fill={INK}>OUTCOME 2</text>
+          <text x="380" y="102" fontFamily={mono} fontSize="6.5" fill={INK}>WEEK 6</text>
+          <text x="380" y="114" fontFamily={mono} fontSize="6.5" fill={RED}>RE-SOLVED ✓</text>
+          <line x1="220" y1="176" x2="446" y2="176" stroke={INK} strokeWidth="1.5" opacity="0.4" />
+          <text x="220" y="198" fontFamily={mono} fontSize="7.5" fill={INK}>paper.docx</text>
+          <text x="300" y="198" fontFamily={mono} fontSize="7.5" fill={INK}>answer-key.docx</text>
+          <rect x="396" y="186" width="50" height="18" rx="5" fill={RED} stroke={INK} strokeWidth="1.5" />
+          <text x="421" y="198" fontFamily={sans} fontSize="8" fontWeight="700" fill={PAPER} textAnchor="middle">Approve</text>
+          <text x="20" y="272" fontFamily={mono} fontSize="7.5" fill={INK}>EXTRACT · CHECK · CONFIRM · DRAFT · VERIFY · EXPORT</text>
         </>
       );
 
-    case "fleuraya":
+    case "spare-room": {
+      const rows = [".ssh/id_ed25519", ".aws/credentials", "project/.env", "wallet extension", "gh token"];
       return (
         <>
-          <text x="24" y="58" fontFamily={sans} fontSize="13" fontWeight="800" fill={RED}>Fleuraya</text>
-          <rect x="392" y="44" width="64" height="18" rx="9" fill={RED} />
-          <text x="424" y="57" fontFamily={mono} fontSize="7.5" fill={PAPER} textAnchor="middle">CART · 2</text>
-          {[24, 180, 336].map((x) => (
-            <g key={x}>
-              {box(x, 78, 120, 150)}
-              <circle cx={x + 60} cy="128" r="24" fill={RED} stroke={INK} strokeWidth="2" />
-              <circle cx={x + 60} cy="128" r="8" fill={YELLOW} stroke={INK} strokeWidth="1.5" />
-              <text x={x + 14} y="196" fontFamily={sans} fontSize="9" fontWeight="700" fill={INK}>Rose Bouquet</text>
-              <text x={x + 14} y="212" fontFamily={mono} fontSize="8" fill={RED}>AED 120</text>
+          {[{ x: 20, title: "YOUR ACCOUNT", tag: "REACHABLE", fill: RED, ink: PAPER, count: "13 / 13" }, { x: 248, title: "SPARE ROOM", tag: "BLOCKED", fill: INK, ink: YELLOW, count: "0 / 13" }].map((col) => (
+            <g key={col.title}>
+              {box(col.x, 46, 212, 206, PAPER)}
+              <rect x={col.x} y="46" width="212" height="26" rx="8" fill={col.fill} stroke={INK} strokeWidth="2" />
+              <text x={col.x + 12} y="63" fontFamily={mono} fontSize="8" fontWeight="700" fill={col.ink}>{col.title}</text>
+              <text x={col.x + 200} y="63" fontFamily={mono} fontSize="8" fontWeight="700" fill={col.ink} textAnchor="end">{col.count}</text>
+              {rows.map((r, i) => (
+                <g key={r}>
+                  <text x={col.x + 12} y={94 + i * 30} fontFamily={mono} fontSize="7.5" fill={INK}>{r}</text>
+                  <rect x={col.x + 132} y={84 + i * 30} width="68" height="15" rx="7" fill={col.fill === RED ? RED : YELLOW} stroke={INK} strokeWidth="1.2" />
+                  <text x={col.x + 166} y={94.5 + i * 30} fontFamily={mono} fontSize="6.5" fill={col.fill === RED ? PAPER : INK} textAnchor="middle">{col.tag}</text>
+                </g>
+              ))}
             </g>
           ))}
-          <text x="24" y="252" fontFamily={mono} fontSize="7.5" fill={INK}>SAME-DAY DELIVERY · EN / AR · RTL</text>
+          <text x="20" y="276" fontFamily={mono} fontSize="7.5" fill={INK}>SAME PROBE · SAME 13 FAKE SECRETS · OFFLINE</text>
+        </>
+      );
+    }
+
+    case "parentpilot":
+      return (
+        <>
+          <rect x="24" y="44" width="150" height="232" rx="18" fill={PAPER} stroke={INK} strokeWidth="2" />
+          <rect x="38" y="62" width="122" height="96" rx="6" fill={YELLOW} stroke={INK} strokeWidth="1.5" />
+          <text x="50" y="84" fontFamily={sans} fontSize="10" fontWeight="700" fill={INK}>3/4 + 1/8 = ?</text>
+          <text x="50" y="104" fontFamily={sans} fontSize="9" fill={RED}>4/12</text>
+          <path d="M50 108 L80 98" stroke={RED} strokeWidth="1.5" />
+          {[124, 138].map((y) => (
+            <line key={y} x1="50" y1={y} x2="148" y2={y} stroke={INK} strokeWidth="1.2" opacity="0.5" />
+          ))}
+          <circle cx="99" cy="186" r="18" fill={RED} stroke={INK} strokeWidth="2" />
+          <rect x="93" y="181" width="12" height="10" rx="2" fill={PAPER} />
+          <path d="M95 181 v-4 a4 4 0 0 1 8 0 v4" fill="none" stroke={PAPER} strokeWidth="2" />
+          <text x="99" y="226" fontFamily={sans} fontSize="8" fill={INK} textAnchor="middle">Hold to reveal</text>
+          {box(198, 52, 258, 168, PAPER)}
+          <text x="212" y="72" fontFamily={mono} fontSize="7.5" fill={INK}>ASK IN THIS ORDER</text>
+          {["What does the 8 tell you?", "Can 3/4 be written in eighths?", "Now add the tops.", "Does the answer make sense?", "Explain it back to me."].map((q, i) => (
+            <g key={q}>
+              <circle cx="220" cy={92 + i * 24} r="8" fill={i === 0 ? YELLOW : PAPER} stroke={INK} strokeWidth="1.5" />
+              <text x="220" y={95 + i * 24} fontFamily={mono} fontSize="7.5" fontWeight="700" fill={INK} textAnchor="middle">{i + 1}</text>
+              <text x="236" y={95 + i * 24} fontFamily={sans} fontSize="9" fill={INK}>{q}</text>
+            </g>
+          ))}
+          <text x="198" y="248" fontFamily={mono} fontSize="7.5" fill={RED}>LIVE MODE · PARENT GAVE THE ANSWER AWAY</text>
         </>
       );
 
@@ -202,7 +220,6 @@ function inner(slug: string) {
         </>
       );
 
-    case "rag-chatbot":
     default: {
       const boxes = [
         { x: 20, label: "Docs" },
@@ -212,7 +229,7 @@ function inner(slug: string) {
       ];
       return (
         <>
-          <text x="24" y="58" fontFamily={mono} fontSize="8" fill={INK}>DIALOGFLOW WEBHOOK · RETRIEVAL PIPELINE</text>
+          <text x="24" y="58" fontFamily={mono} fontSize="8" fill={INK}>RETRIEVAL PIPELINE</text>
           {boxes.map((b, i) => (
             <g key={b.label}>
               {box(b.x, 120, 80, 52)}
@@ -229,7 +246,7 @@ function inner(slug: string) {
             </marker>
           </defs>
           {box(20, 200, 440, 30, PAPER)}
-          <text x="34" y="219" fontFamily={mono} fontSize="7.5" fill={INK}>RETRIEVE CONTEXT → GROUND ANSWER → CUT HALLUCINATION</text>
+          <text x="34" y="219" fontFamily={mono} fontSize="7.5" fill={INK}>RETRIEVE CONTEXT → GROUND ANSWER</text>
         </>
       );
     }

@@ -37,7 +37,7 @@ export const experience: Experience[] = [
     period: "Dec 2025 - Present",
     current: true,
     bullets: [
-      'Co-authoring a research paper on AI in education, "Cognitive Autonomy in AI Tutoring Predicts Exam Success": literature review, citation formatting, and statistical analysis support.',
+      'Co-authored the research preprint "Cognitive Autonomy in AI Tutoring Predicts Exam Success" on AI in education: literature review, citation formatting, and statistical analysis support.',
     ],
   },
   {
